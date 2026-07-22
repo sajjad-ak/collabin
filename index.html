@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collabin — Find Verified Creators for Your Next Campaign</title>
+<meta name="description" content="Collabin matches your brand with vetted influencers so you can launch campaigns in days, not weeks.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Collabin — Find Verified Creators for Your Next Campaign">
+<meta property="og:description" content="Collabin matches your brand with vetted influencers so you can launch campaigns in days, not weeks.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --purple-dark:#403F66;
+    --purple:#5B5A8D;
+    --purple-light:#EAE9F2;
+    --green:#2FBF8F;
+    --green-dark:#22A67A;
+    --amber:#E8A33D;
+    --ink:#25242E;
+    --grey:#6B6B78;
+    --grey-light:#9A9AA5;
+    --bg:#FFFFFF;
+    --bg-soft:#F7F7FB;
+    --line:#E4E3EE;
+    --radius-sm:10px;
+    --radius-md:16px;
+    --radius-lg:24px;
+    --shadow-sm:0 1px 2px rgba(37,36,46,0.06);
+    --shadow-md:0 8px 24px rgba(64,63,102,0.10);
+    --shadow-lg:0 24px 60px rgba(64,63,102,0.16);
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Manrope', sans-serif;
+    letter-spacing:-0.02em;
+    margin:0;
+  }
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  section{position:relative;}
+
+  ::selection{background:var(--green); color:white;}
+
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+    outline:3px solid var(--amber);
+    outline-offset:2px;
+    border-radius:4px;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:'Inter'; font-weight:700; font-size:15.5px;
+    padding:13px 26px; border-radius:999px; border:2px solid transparent;
+    cursor:pointer; text-decoration:none; transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--green); color:white; box-shadow:0 6px 18px rgba(47,191,143,0.32);}
+  .btn-primary:hover{background:var(--green-dark); box-shadow:0 8px 22px rgba(47,191,143,0.42); transform:translateY(-1px);}
+  .btn-ghost{background:transparent; border-color:var(--purple-dark); color:var(--purple-dark);}
+  .btn-ghost:hover{background:var(--purple-dark); color:white;}
+  .btn-light{background:white; color:var(--purple-dark);}
+  .btn-light:hover{background:var(--purple-light); transform:translateY(-1px);}
+  .btn-block{width:100%;}
+  .btn[disabled]{opacity:.6; cursor:default; transform:none !important;}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 0;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Manrope'; font-weight:800; font-size:21px; color:var(--purple-dark);
+    text-decoration:none;
+  }
+  .logo svg{display:block;}
+  .nav-links{
+    display:flex; align-items:center; gap:34px;
+    list-style:none; margin:0; padding:0;
+  }
+  .nav-links a{
+    text-decoration:none; color:var(--ink); font-weight:600; font-size:15px;
+    position:relative; padding:4px 0;
+  }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:-2px; height:2px; width:0;
+    background:var(--green); transition:width .2s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-right{display:flex; align-items:center; gap:22px;}
+  .nav-toggle{
+    display:none; background:none; border:none; cursor:pointer; padding:6px;
+  }
+  .nav-toggle span{display:block; width:24px; height:2px; background:var(--purple-dark); margin:5px 0; transition:transform .2s ease, opacity .2s ease;}
+
+  @media (max-width: 860px){
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; align-items:flex-start; gap:0;
+      background:white; border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden; transition:max-height .25s ease;
+    }
+    .nav-links.open{max-height:340px;}
+    .nav-links li{width:100%;}
+    .nav-links a{display:block; width:100%; padding:16px 28px;}
+    .nav-links a::after{display:none;}
+    .nav-right .btn-ghost{display:none;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(180deg, var(--purple-light) 0%, #F1F0F8 55%, var(--bg) 100%);
+    padding:76px 0 90px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:white; border:1px solid var(--line); color:var(--purple-dark);
+    font-size:13px; font-weight:700; letter-spacing:.02em;
+    padding:7px 14px; border-radius:999px; margin-bottom:22px; box-shadow:var(--shadow-sm);
+  }
+  .eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--green);}
+  .hero h1{
+    font-size:clamp(34px, 4.4vw, 52px); font-weight:800; line-height:1.08; color:var(--ink);
+  }
+  .hero h1 em{font-style:normal; color:var(--purple-dark);}
+  .hero p.lede{
+    font-size:18px; line-height:1.6; color:var(--grey); margin:22px 0 32px; max-width:480px;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .hero-proof{
+    display:flex; align-items:center; gap:14px; margin-top:34px; color:var(--grey-light); font-size:14px;
+  }
+  .avatars{display:flex;}
+  .avatars span{
+    width:30px; height:30px; border-radius:50%; border:2px solid white;
+    margin-left:-9px; display:flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:700; color:white;
+  }
+  .avatars span:first-child{margin-left:0;}
+
+  /* Campaign preview card */
+  .preview-card{
+    background:white; border:1px solid var(--line); border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-lg); padding:26px; position:relative;
+    animation:floatIn .7s ease both;
+  }
+  @keyframes floatIn{from{opacity:0; transform:translateY(18px)} to{opacity:1; transform:translateY(0)}}
+  .preview-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;}
+  .preview-head h3{font-size:15.5px; font-weight:700; color:var(--ink);}
+  .preview-head .live{
+    display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--green-dark);
+    background:#E7F9F2; padding:5px 10px; border-radius:999px;
+  }
+  .live .pulse{width:7px; height:7px; border-radius:50%; background:var(--green); animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,191,143,.5)} 70%{box-shadow:0 0 0 8px rgba(47,191,143,0)} 100%{box-shadow:0 0 0 0 rgba(47,191,143,0)}}
+
+  .creator-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 8px; border-radius:12px; transition:background .15s ease;
+  }
+  .creator-row:hover{background:var(--bg-soft);}
+  .creator-left{display:flex; align-items:center; gap:12px;}
+  .creator-avatar{width:44px; height:44px; border-radius:50%; flex-shrink:0;}
+  .creator-name{font-weight:700; font-size:14.5px; color:var(--ink);}
+  .creator-meta{font-size:12.5px; color:var(--grey-light); margin-top:1px;}
+  .invite-btn{
+    font-size:12.5px; font-weight:700; color:var(--purple-dark); background:var(--purple-light);
+    border:none; padding:7px 14px; border-radius:999px; cursor:pointer; transition:background .15s ease;
+  }
+  .invite-btn:hover{background:#DEDCEE;}
+  .invite-btn.invited{background:#E7F9F2; color:var(--green-dark);}
+  .preview-foot{
+    margin-top:16px; padding-top:16px; border-top:1px dashed var(--line);
+    display:flex; justify-content:space-between; font-size:13px; color:var(--grey-light);
+  }
+  .preview-foot b{color:var(--ink);}
+
+  .float-chip{
+    position:absolute; background:white; border:1px solid var(--line); box-shadow:var(--shadow-md);
+    border-radius:14px; padding:10px 14px; font-size:13px; font-weight:700; display:flex; align-items:center; gap:8px;
+  }
+  .chip-1{top:-22px; right:24px; color:var(--green-dark);}
+  .chip-1 svg{width:16px; height:16px;}
+  @media (max-width: 640px){.chip-1{display:none;}}
+
+  @media (max-width: 940px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero p.lede{max-width:none;}
+  }
+
+  /* ---------- Section shared ---------- */
+  .section{padding:96px 0;}
+  .section-tight{padding:70px 0;}
+  .kicker{
+    color:var(--green-dark); font-weight:700; font-size:13px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:12px; display:block;
+  }
+  .section-head{max-width:620px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(26px, 3vw, 36px); font-weight:800; color:var(--ink); line-height:1.2;}
+  .section-head p{color:var(--grey); font-size:16.5px; line-height:1.6; margin-top:14px;}
+
+  /* ---------- How it works ---------- */
+  .steps{display:grid; grid-template-columns:repeat(3, 1fr); gap:36px;}
+  .step{position:relative; padding-top:6px;}
+  .step-num{
+    width:46px; height:46px; border-radius:50%; background:var(--purple-dark); color:white;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-family:'Manrope'; font-size:17px;
+    margin-bottom:22px;
+  }
+  .step h3{font-size:19px; font-weight:700; margin-bottom:8px;}
+  .step p{color:var(--grey); font-size:15px; line-height:1.6; margin:0;}
+  .step-connector{
+    position:absolute; top:23px; left:calc(100% - 8px); width:calc(100% - 8px); height:2px;
+    background:repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 16px);
+  }
+  @media (max-width: 860px){
+    .steps{grid-template-columns:1fr; gap:40px;}
+    .step-connector{display:none;}
+  }
+
+  /* ---------- Why brands ---------- */
+  .why-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:22px;}
+  .why-card{
+    background:var(--bg-soft); border:1px solid var(--line); border-radius:var(--radius-md);
+    padding:26px 22px; transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .why-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-md); background:white;}
+  .why-icon{
+    width:42px; height:42px; border-radius:11px; background:var(--purple-light); display:flex; align-items:center; justify-content:center; margin-bottom:16px;
+  }
+  .why-icon svg{width:22px; height:22px; color:var(--purple-dark);}
+  .why-card h3{font-size:16px; font-weight:700; margin-bottom:8px;}
+  .why-card p{font-size:14px; color:var(--grey); line-height:1.55; margin:0;}
+  @media (max-width: 940px){.why-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width: 560px){.why-grid{grid-template-columns:1fr;}}
+
+  /* ---------- Testimonial ---------- */
+  .testimonial-strip{background:var(--bg-soft); padding:64px 0;}
+  .testimonial{max-width:760px;}
+  .quote-mark{font-family:'Manrope'; font-size:56px; color:var(--purple); line-height:0; display:block; margin-bottom:6px;}
+  .testimonial p{font-size:clamp(19px, 2.4vw, 25px); font-weight:600; color:var(--ink); line-height:1.45; font-family:'Manrope';}
+  .testimonial-by{display:flex; align-items:center; gap:12px; margin-top:22px;}
+  .testimonial-by .av{width:42px; height:42px; border-radius:50%; background:var(--green);}
+  .testimonial-by b{font-size:14.5px; display:block;}
+  .testimonial-by span{font-size:13px; color:var(--grey-light);}
+
+  /* ---------- Sign-up ---------- */
+  .signup{background:var(--purple-dark); color:white;}
+  .signup-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:flex-start;}
+  .signup h2{font-size:clamp(26px, 3vw, 34px); font-weight:800; color:white;}
+  .signup p{color:#D8D7EA; font-size:16px; margin-top:14px; line-height:1.6; max-width:420px;}
+  .signup-points{list-style:none; padding:0; margin:28px 0 0; display:flex; flex-direction:column; gap:14px;}
+  .signup-points li{display:flex; gap:10px; align-items:flex-start; font-size:14.5px; color:#E4E3F2;}
+  .signup-points svg{flex-shrink:0; margin-top:2px; color:var(--green);}
+
+  .form-card{
+    background:white; border-radius:var(--radius-lg); padding:34px; box-shadow:var(--shadow-lg); color:var(--ink);
+  }
+  .form-row{margin-bottom:16px;}
+  .form-row label{display:block; font-size:13px; font-weight:700; margin-bottom:7px; color:var(--ink);}
+  .form-row input, .form-row select{
+    width:100%; padding:12px 14px; border-radius:10px; border:1.5px solid var(--line);
+    font-family:'Inter'; font-size:14.5px; color:var(--ink); background:var(--bg-soft);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .form-row input:focus, .form-row select:focus{border-color:var(--purple); background:white; outline:none;}
+  .form-row-2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .form-note{font-size:12px; color:var(--grey-light); margin-top:14px; text-align:center; line-height:1.5;}
+  .form-success{
+    display:none; text-align:center; padding:20px 6px;
+  }
+  .form-success.show{display:block;}
+  .form-success .check{
+    width:54px; height:54px; border-radius:50%; background:#E7F9F2; color:var(--green-dark);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 16px;
+  }
+  .form-success h3{font-size:18px; margin-bottom:6px;}
+  .form-success p{font-size:14px; color:var(--grey); margin:0;}
+  @media (max-width: 860px){
+    .signup-grid{grid-template-columns:1fr;}
+    .form-row-2{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Footer ---------- */
+  footer{background:#2E2D4C; color:#B7B6D1; padding:52px 0 30px;}
+  .footer-top{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:40px; flex-wrap:wrap;
+    padding-bottom:34px; border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .footer-logo{display:flex; align-items:center; gap:10px; color:white; font-family:'Manrope'; font-weight:800; font-size:19px;}
+  footer .cols{display:flex; gap:64px; flex-wrap:wrap;}
+  footer .col h4{color:white; font-size:13px; margin-bottom:14px; letter-spacing:.04em; text-transform:uppercase;}
+  footer .col ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px;}
+  footer .col a{text-decoration:none; font-size:14px; color:#B7B6D1; transition:color .15s ease;}
+  footer .col a:hover{color:white;}
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; padding-top:24px; font-size:13px; flex-wrap:wrap; gap:10px;
+  }
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- Stats strip ---------- */
+  .stats-strip{
+    background:white; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .stats-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); padding:36px 0;
+  }
+  .stat{text-align:center; position:relative;}
+  .stat + .stat::before{
+    content:""; position:absolute; left:0; top:8px; bottom:8px; width:1px; background:var(--line);
+  }
+  .stat-num{
+    font-family:'Manrope'; font-weight:800; font-size:clamp(26px,3vw,34px); color:var(--purple-dark); line-height:1;
+  }
+  .stat-label{font-size:13px; color:var(--grey); margin-top:8px; font-weight:600;}
+  @media (max-width:760px){
+    .stats-grid{grid-template-columns:1fr 1fr; row-gap:26px;}
+    .stat:nth-child(3)::before{display:none;}
+  }
+
+  /* ---------- Trust row ---------- */
+  .trust-strip{padding:44px 0 10px; text-align:center;}
+  .trust-strip .trust-label{
+    font-size:12.5px; color:var(--grey-light); font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:24px; display:block;
+  }
+  .trust-logos{
+    display:flex; justify-content:center; align-items:center; gap:44px; flex-wrap:wrap; opacity:.75;
+  }
+  .trust-logos span{
+    font-family:'Manrope'; font-weight:800; font-size:17px; color:var(--grey); letter-spacing:-0.01em;
+  }
+
+  /* ---------- Marketplace loop (flow diagram) ---------- */
+  .loop-section{background:var(--bg-soft);}
+  .loop-grid{display:grid; grid-template-columns:0.95fr 1.05fr; gap:56px; align-items:center;}
+  .loop-grid img{border-radius:var(--radius-md); border:1px solid var(--line); box-shadow:var(--shadow-md); background:white;}
+  .loop-list{list-style:none; margin:24px 0 0; padding:0; display:flex; flex-direction:column; gap:18px;}
+  .loop-list li{display:flex; gap:14px; align-items:flex-start;}
+  .loop-list .num{
+    width:28px; height:28px; border-radius:50%; background:var(--purple-light); color:var(--purple-dark);
+    font-family:'Manrope'; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px;
+  }
+  .loop-list b{font-size:15px; display:block; margin-bottom:2px;}
+  .loop-list span{font-size:14px; color:var(--grey); line-height:1.5;}
+  @media (max-width:940px){
+    .loop-grid{grid-template-columns:1fr;}
+    .loop-grid .img-wrap{order:2;}
+  }
+
+  /* ---------- Traction / results ---------- */
+  .traction-grid{display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start;}
+  .traction-card{
+    background:white; border:1px solid var(--line); border-radius:var(--radius-lg); padding:20px;
+    box-shadow:var(--shadow-sm); transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .traction-card:hover{box-shadow:var(--shadow-md); transform:translateY(-3px);}
+  .traction-card img{border-radius:12px;}
+  .traction-card h3{font-size:15.5px; font-weight:700; margin-bottom:4px;}
+  .traction-card p{font-size:13.5px; color:var(--grey); margin:4px 0 14px; line-height:1.5;}
+  @media (max-width:860px){.traction-grid{grid-template-columns:1fr;}}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:760px; margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%; text-align:left; background:none; border:none; cursor:pointer;
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    padding:22px 4px; font-family:'Inter'; font-size:16px; font-weight:700; color:var(--ink);
+  }
+  .faq-q .plus{
+    flex-shrink:0; width:22px; height:22px; position:relative;
+  }
+  .faq-q .plus::before, .faq-q .plus::after{
+    content:""; position:absolute; background:var(--purple-dark); border-radius:2px; transition:transform .25s ease, opacity .25s ease;
+  }
+  .faq-q .plus::before{left:0; top:50%; width:100%; height:2px; transform:translateY(-50%);}
+  .faq-q .plus::after{top:0; left:50%; width:2px; height:100%; transform:translateX(-50%);}
+  .faq-item.open .plus::after{opacity:0; transform:translateX(-50%) rotate(90deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .3s ease;}
+  .faq-a p{font-size:14.5px; color:var(--grey); line-height:1.6; padding:0 4px 22px;}
+  .faq-item.open .faq-a{max-height:220px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Collabin home">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="10" cy="13" r="7.5" fill="#5B5A8D"/>
+        <circle cx="16" cy="13" r="7.5" fill="#2FBF8F" fill-opacity="0.88"/>
+      </svg>
+      Collabin
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#why-brands">For Brands</a></li>
+      <li><a href="#creators">For Creators</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="#creators" class="btn btn-ghost" style="padding:10px 20px; font-size:14px;">For Creators</a>
+      <a href="#signup" class="btn btn-primary" style="padding:10px 22px; font-size:14px;">Get Started</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Now onboarding 25 launch-partner brands</span>
+        <h1>Find Verified Creators for <em>Your Next Campaign</em> — in Days, Not Weeks.</h1>
+        <p class="lede">Collabin matches your brand with vetted influencers so you can launch campaigns without the manual search, the cold DMs, or the spreadsheet of maybes.</p>
+        <div class="hero-ctas">
+          <a href="#signup" class="btn btn-primary">Sign Up as a Brand</a>
+          <a href="#how-it-works" class="btn btn-ghost">See a Demo</a>
+        </div>
+        <div class="hero-proof">
+          <div class="avatars">
+            <span style="background:#5B5A8D">NB</span>
+            <span style="background:#E8A33D">KF</span>
+            <span style="background:#2FBF8F">CL</span>
+          </div>
+          <span>Joined this week by brands in skincare, fitness &amp; F&amp;B</span>
+        </div>
+      </div>
+
+      <div style="position:relative;">
+        <div class="float-chip chip-1">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          6 creators matched today
+        </div>
+        <div class="preview-card">
+          <div class="preview-head">
+            <h3>Campaign: Summer Skincare Launch</h3>
+            <span class="live"><span class="pulse"></span>Live</span>
+          </div>
+
+          <div class="creator-row">
+            <div class="creator-left">
+              <svg class="creator-avatar" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#2FBF8F"/></svg>
+              <div>
+                <div class="creator-name">@amalbeauty</div>
+                <div class="creator-meta">42.3K followers · Beauty</div>
+              </div>
+            </div>
+            <button class="invite-btn" data-invite>Invite</button>
+          </div>
+
+          <div class="creator-row">
+            <div class="creator-left">
+              <svg class="creator-avatar" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#E8A33D"/></svg>
+              <div>
+                <div class="creator-name">@fitwithzara</div>
+                <div class="creator-meta">28.1K followers · Fitness</div>
+              </div>
+            </div>
+            <button class="invite-btn" data-invite>Invite</button>
+          </div>
+
+          <div class="creator-row">
+            <div class="creator-left">
+              <svg class="creator-avatar" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#5B5A8D"/></svg>
+              <div>
+                <div class="creator-name">@thecafecritic</div>
+                <div class="creator-meta">19.7K followers · Food</div>
+              </div>
+            </div>
+            <button class="invite-btn" data-invite>Invite</button>
+          </div>
+
+          <div class="preview-foot">
+            <span>Match score avg. <b>91%</b></span>
+            <span>Est. reach <b>90K</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-strip">
+    <div class="wrap stats-grid">
+      <div class="stat"><div class="stat-num" data-count="25">0</div><div class="stat-label">Brands targeted this cycle</div></div>
+      <div class="stat"><div class="stat-num" data-count="500">0</div><div class="stat-label">Qualified leads researched</div></div>
+      <div class="stat"><div class="stat-num" data-count="91" data-suffix="%">0%</div><div class="stat-label">Avg. creator match score</div></div>
+      <div class="stat"><div class="stat-num" data-count="48" data-suffix="h">0h</div><div class="stat-label">Time to matched shortlist</div></div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust-strip">
+    <div class="wrap">
+      <span class="trust-label">Brands already in the outreach pipeline</span>
+      <div class="trust-logos">
+        <span>Nur Beauty Co.</span>
+        <span>Kravo Fitness</span>
+        <span>Cafe Ledger</span>
+        <span>Luxe Home Décor</span>
+        <span>Zenith Electronics</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how-it-works">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">The process</span>
+        <h2>How Collabin works for brands</h2>
+        <p>Three steps from campaign idea to a shortlist of creators ready to post — no agency retainer, no weeks of manual outreach.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-connector"></div>
+          <div class="step-num">1</div>
+          <h3>Create your campaign brief</h3>
+          <p>Tell us your goals, budget, and target audience. Takes about five minutes — no account manager required.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-connector"></div>
+          <div class="step-num">2</div>
+          <h3>Get matched with creators</h3>
+          <p>We surface verified creators aligned to your niche, with audience data and past-campaign performance attached.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">3</div>
+          <h3>Launch &amp; track results</h3>
+          <p>Manage content approvals and ROI in one dashboard, from first invite to final report.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKETPLACE LOOP -->
+  <section class="section loop-section">
+    <div class="wrap loop-grid">
+      <div class="img-wrap reveal">
+        <img src="assets/flow_diagram.png" alt="Diagram showing how a brand launching a campaign on Collabin surfaces opportunities for creators, who deliver content and results back to the brand, reinforcing the growth loop." loading="lazy">
+      </div>
+      <div class="reveal">
+        <span class="kicker">Why brands first</span>
+        <h2 style="font-size:clamp(24px,2.8vw,32px); font-weight:800;">One onboarded brand creates work for dozens of creators</h2>
+        <p style="color:var(--grey); font-size:15.5px; margin-top:12px; line-height:1.6;">Collabin is a two-sided marketplace — it only grows when both sides transact. We prioritize brand acquisition first because every brand that comes on board sets this loop in motion:</p>
+        <ul class="loop-list">
+          <li><span class="num">1</span><div><b>A brand launches a campaign</b><span>Budget and brief go live on the platform.</span></div></li>
+          <li><span class="num">2</span><div><b>Collabin surfaces the opportunity</b><span>Matched creators are notified instantly.</span></div></li>
+          <li><span class="num">3</span><div><b>Creators deliver content</b><span>They earn income and build their portfolio.</span></div></li>
+          <li><span class="num">4</span><div><b>Results flow back to the brand</b><span>Performance data closes the loop — and funds the next campaign.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY BRANDS -->
+  <section class="section section-tight" id="why-brands" style="background:var(--bg-soft);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Why brands choose Collabin</span>
+        <h2>Built for teams tired of manual creator search</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16m8-8H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <h3>Verified creators only</h3>
+          <p>Every profile is checked for real audience engagement before it reaches your shortlist.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg></div>
+          <h3>Days, not weeks</h3>
+          <p>Most brands get a matched shortlist within 48 hours of submitting a brief.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <h3>One dashboard</h3>
+          <p>Briefs, invites, content approval, and reporting live in a single place — no spreadsheet trail.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>No retainer required</h3>
+          <p>Pay per campaign. Keep working with your agency for the rest — Collabin fills the gaps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACTION / RESULTS -->
+  <section class="section" id="results">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Behind the scenes</span>
+        <h2>What our current outreach cycle looks like</h2>
+        <p>We track this campaign the same way we'll track yours — full funnel visibility from first outreach to onboarded brand, updated weekly.</p>
+      </div>
+      <div class="traction-grid">
+        <div class="traction-card reveal">
+          <h3>3-week acquisition funnel</h3>
+          <p>500 researched leads narrowed down to 25 onboarded brands across email, LinkedIn, and Instagram outreach.</p>
+          <img src="assets/funnel.png" alt="Funnel chart showing 500 qualified leads narrowing to 500 contacted, 150 replies, 60 meetings booked, and 25 brands onboarded." loading="lazy">
+        </div>
+        <div class="traction-card reveal">
+          <h3>Live campaign dashboard</h3>
+          <p>Reply rate, meeting rate, and cost per acquisition tracked weekly against target — so budget shifts to what's working.</p>
+          <img src="assets/kpi_dashboard.png" alt="Dashboard showing 25 of 25 brands onboarded, 31% reply rate, 12% meeting rate, PKR 1,530 cost per acquisition, and weekly sign-ups versus target." loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial-strip">
+    <div class="wrap">
+      <div class="testimonial reveal">
+        <span class="quote-mark">&ldquo;</span>
+        <p>We onboarded 6 creators in our first week — faster than our agency.</p>
+        <div class="testimonial-by">
+          <div class="av"></div>
+          <div>
+            <b>Marketing Manager</b>
+            <span>D2C Skincare Brand</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-tight" id="faq" style="background:var(--bg-soft);">
+    <div class="wrap">
+      <div class="section-head reveal" style="margin-left:auto; margin-right:auto; text-align:center;">
+        <span class="kicker">Common questions</span>
+        <h2>Before you sign up</h2>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">We already work with influencers. Why add this?<span class="plus"></span></button>
+          <div class="faq-a"><p>Collabin doesn't replace your existing strategy — it expands your access to verified creators and cuts the time your team spends searching manually.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">We're not planning a campaign right now — should we still sign up?<span class="plus"></span></button>
+          <div class="faq-a"><p>Yes. Setting up your account now means you're ready to launch the moment your next campaign is greenlit, with no onboarding delay.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">We're happy with our agency — is this a replacement?<span class="plus"></span></button>
+          <div class="faq-a"><p>Many brands keep their agency for strategy and use Collabin alongside it to discover additional creators for niche campaigns and product launches.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How fast can we actually get matched?<span class="plus"></span></button>
+          <div class="faq-a"><p>Most brands receive a matched shortlist within 48 hours of submitting a campaign brief — no waiting on manual outreach.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGN UP -->
+  <section class="section signup" id="signup">
+    <div class="wrap signup-grid">
+      <div>
+        <span class="kicker" style="color:#8FE8C8;">Get started</span>
+        <h2>Ready to launch your next campaign?</h2>
+        <p>Join the brands already building campaigns on Collabin. Set up takes minutes — a member of the team follows up within one business day.</p>
+        <ul class="signup-points">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> No setup fee, no long-term contract</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Matched shortlist within 48 hours</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Cancel anytime, keep your creator relationships</li>
+        </ul>
+      </div>
+
+      <div class="form-card" id="formCard">
+        <form id="signupForm" novalidate>
+          <div class="form-row">
+            <label for="brandName">Brand name</label>
+            <input type="text" id="brandName" name="brandName" placeholder="e.g. Nur Beauty Co." required>
+          </div>
+          <div class="form-row-2">
+            <div class="form-row">
+              <label for="contactName">Your name</label>
+              <input type="text" id="contactName" name="contactName" placeholder="Sana Malik" required>
+            </div>
+            <div class="form-row">
+              <label for="email">Work email</label>
+              <input type="email" id="email" name="email" placeholder="sana@nurbeauty.co" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="industry">Industry</label>
+            <select id="industry" name="industry" required>
+              <option value="" disabled selected>Select your industry</option>
+              <option>Fashion</option>
+              <option>Beauty &amp; Cosmetics</option>
+              <option>Skincare</option>
+              <option>Restaurants &amp; Cafés</option>
+              <option>Fitness</option>
+              <option>Jewelry</option>
+              <option>Electronics</option>
+              <option>Home Décor</option>
+              <option>Lifestyle</option>
+              <option>D2C E-commerce</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="budget">Monthly campaign budget</label>
+            <select id="budget" name="budget" required>
+              <option value="" disabled selected>Select a range</option>
+              <option>Under PKR 50,000</option>
+              <option>PKR 50,000 – 150,000</option>
+              <option>PKR 150,000 – 500,000</option>
+              <option>PKR 500,000+</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:6px;">Create Free Account</button>
+          <p class="form-note">By signing up you agree to be contacted by the Collabin team about your campaign. No spam, ever.</p>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <div class="check">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>You're on the list</h3>
+          <p>Thanks — a member of the Collabin team will reach out within one business day to get your first campaign live.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <svg width="24" height="24" viewBox="0 0 26 26" fill="none"><circle cx="10" cy="13" r="7.5" fill="#8483B8"/><circle cx="16" cy="13" r="7.5" fill="#2FBF8F" fill-opacity="0.9"/></svg>
+          Collabin
+        </div>
+        <p style="max-width:260px; font-size:14px; margin-top:14px; line-height:1.6;">Connecting brands with creators — verified influencer matching, without the manual search.</p>
+      </div>
+      <div class="cols">
+        <div class="col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#why-brands">For Brands</a></li>
+            <li><a href="#creators">For Creators</a></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#top">About</a></li>
+            <li><a href="#signup">Get Started</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Collabin. Connecting brands with creators.</span>
+      <span>Made for brands who'd rather be shooting content than searching for it.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Invite buttons in preview card
+  document.querySelectorAll('[data-invite]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.classList.contains('invited')) return;
+      btn.textContent = 'Invited';
+      btn.classList.add('invited');
+    });
+  });
+
+  // Sign-up form
+  const form = document.getElementById('signupForm');
+  const success = document.getElementById('formSuccess');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    // ---- Deployment note ----
+    // This demo submits nowhere. To wire it up for real for the challenge:
+    //  1) Formspree: set form action to "https://formspree.io/f/yourFormId" and remove preventDefault, OR
+    //  2) Keep this JS and POST via fetch() to a Formspree/Google Sheets endpoint here.
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.textContent = 'Submitting…';
+    submitBtn.disabled = true;
+
+    setTimeout(() => {
+      form.style.display = 'none';
+      success.classList.add('show');
+    }, 500);
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => { o.classList.remove('open'); o.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
+      if (!isOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+    });
+  });
+
+  // Animated stat counters (run once, when in view)
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const statEls = document.querySelectorAll('.stat-num');
+  const statIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || '';
+      statIO.unobserve(el);
+      if (prefersReducedMotion) { el.textContent = target + suffix; return; }
+      const duration = 1100;
+      const start = performance.now();
+      function tick(now){
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.4 });
+  statEls.forEach(el => statIO.observe(el));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
